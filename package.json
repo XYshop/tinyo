@@ -1,0 +1,31 @@
+{
+  "name": "tinyo",
+  "version": "0.0.1",
+  "main": "./dist/bundle.cjs",
+  "module": "./dist/bundle.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "import": "./dist/bundle.js",
+    "require": "./dist/bundle.cjs",
+    "types": "./dist/index.d.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rollup -c && rm -rf dist/types",
+    "prepublishOnly": "bun run build",
+    "test": "bun test --watch"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@rollup/plugin-typescript": "^12.1.4",
+    "@types/bun": "latest",
+    "rollup": "^4.46.2",
+    "rollup-plugin-dts": "^6.2.1",
+    "tslib": "^2.8.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
